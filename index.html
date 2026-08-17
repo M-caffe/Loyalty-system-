@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4D7E7D">
+  <title>M Caffe | برنامج الولاء</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="M Caffe">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="brand">
+    <span class="brand-name">M Caffe</span>
+    <span class="brand-tag">برنامج الولاء</span>
+  </header>
+
+  <main id="screen-home" class="screen active">
+    <div class="hero">☕</div>
+    <h1 class="title">أهلاً بك في M Caffe</h1>
+    <p class="subtitle">سجل زيارتك بسهولة</p>
+    <div class="actions">
+      <button id="btn-new" class="btn btn-primary">👤 عميل جديد</button>
+      <button id="btn-existing" class="btn btn-outline">☕ عميل حالي</button>
+    </div>
+  </main>
+
+  <main id="screen-new" class="screen">
+    <div class="panel">
+      <button class="back-btn" data-back>→ رجوع</button>
+      <h2 class="title">عميل جديد</h2>
+      <p class="subtitle">سجّل بياناتك مرة واحدة فقط</p>
+      <div class="form">
+        <input id="new-name" type="text" placeholder="الاسم" autocomplete="name">
+        <input id="new-phone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" maxlength="16" autocomplete="tel" dir="ltr">
+        <p class="hint">مثال: 0501234567</p>
+        <div id="new-existing-note" class="notice hidden">
+          <p>هذا الرقم مسجل مسبقًا. استخدم خيار "عميل حالي".</p>
+          <button id="btn-use-existing" class="btn btn-outline btn-sm">☕ عميل حالي</button>
+        </div>
+        <button id="btn-register" class="btn btn-primary">تسجيل</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="screen-existing" class="screen">
+    <div class="panel">
+      <button class="back-btn" data-back>→ رجوع</button>
+      <h2 class="title">عميل حالي</h2>
+      <p class="subtitle">أدخل رقم الجوال المسجل مسبقًا</p>
+      <div class="form">
+        <input id="exist-phone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" maxlength="16" autocomplete="tel" dir="ltr">
+        <p class="hint">مثال: 0501234567</p>
+        <button id="btn-continue" class="btn btn-primary">متابعة</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="screen-notfound" class="screen">
+    <div class="panel">
+      <div class="hero">😕</div>
+      <h2 class="title">لم نجد رقم الجوال هذا.</h2>
+      <p class="subtitle">إذا كنت تزورنا لأول مرة،<br>اختر "عميل جديد".</p>
+      <div class="actions">
+        <button id="btn-goto-new" class="btn btn-primary">👤 عميل جديد</button>
+        <button class="btn btn-outline" data-back>رجوع</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="screen-customer" class="screen">
+    <div class="panel">
+      <div id="reg-success" class="hero hidden">🎉</div>
+      <div id="reg-title" class="title hidden">تم تسجيلك بنجاح</div>
+      <div id="customer-greeting" class="hero hidden">👋</div>
+      <h2 id="customer-name" class="title name-title"></h2>
+      <div class="visits-box">
+        <p id="visits-label" class="visits-label">عدد زياراتك</p>
+        <div id="customer-visits" class="visits-big">0</div>
+        <p class="visits-word" id="visits-word">من 6</p>
+      </div>
+      <div id="reward-card" class="reward-card hidden">
+        <div class="reward-icon">🎁</div>
+        <div>
+          <p class="reward-title">مكافأتك</p>
+          <p class="reward-line" id="reward-line"></p>
+          <p class="reward-sub" id="reward-sub">اطلبها من الموظف</p>
+        </div>
+      </div>
+      <p class="subtitle ask">هل تريد تسجيل زيارتك؟</p>
+      <div class="actions">
+        <button id="btn-send" class="btn btn-primary">إرسال للموظف</button>
+        <button class="btn btn-outline" data-back>رجوع</button>
+      </div>
+      <div class="branch-note">📍 <span id="customer-branch"></span></div>
+    </div>
+  </main>
+
+  <main id="screen-sent" class="screen">
+    <div class="panel">
+      <div class="hero">✅</div>
+      <h2 class="title">تم إرسال طلبك</h2>
+      <p class="subtitle">يرجى الانتظار حتى يقوم الموظف بتسجيل الزيارة.</p>
+      <div class="sent-info">
+        <div id="sent-name"></div>
+        <div id="sent-visits"></div>
+      </div>
+      <div class="actions">
+        <button id="btn-done" class="btn btn-primary">حسناً</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="screen-duplicate" class="screen">
+    <div class="panel">
+      <div class="hero">⏳</div>
+      <h2 class="title">لديك طلب قيد المعالجة بالفعل.</h2>
+      <p class="subtitle">يرجى الانتظار حتى يقوم الموظف بتسجيل زيارتك.</p>
+      <div class="actions">
+        <button id="btn-duplicate-ok" class="btn btn-primary">حسناً</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/M-caffe-logo.svg" alt="M Caffe">
+  </footer>
+
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<div id="reward-modal" class="reward-overlay hidden">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="reward-modal">
+    <div class="reward-emoji">🎉</div>
+    <h2 class="reward-head">مبروك <span id="rw-name"></span>!</h2>
+    <p class="reward-visits" id="rw-trigger"></p>
+    <p class="reward-gift">🎁 لديك كوب قهوة مجاني ☕</p>
+    <p class="reward-sub">اطلب كوب القهوة الخاص بك من الموظف.</p>
+    <button id="btn-reward-ok" class="btn btn-primary">رائع!</button>
+  </div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4D7E7D">
+  <title>M Caffe | لوحة الموظف</title>
+  <link rel="manifest" href="manifest-staff.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="M Caffe">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="staff.css">
+</head>
+<body>
+
+<div class="app staff-app">
+
+  <header class="brand">
+    <span class="brand-name">M Caffe</span>
+    <span class="brand-tag">لوحة الموظف</span>
+    <div id="branch-chip" class="branch-chip hidden"></div>
+  </header>
+
+  <main id="screen-login" class="screen active">
+    <div class="panel">
+      <div class="hero">🔐</div>
+      <h2 class="title">دخول الموظف</h2>
+      <p class="subtitle">أدخل رقم جوالك للوصول إلى لوحة الموظف</p>
+      <div class="form">
+        <input id="staff-phone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" maxlength="16" autocomplete="tel" dir="ltr">
+        <p class="hint">مثال: 0501234567</p>
+        <button id="btn-staff-login" class="btn btn-primary">دخول</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="screen-select" class="screen">
+    <div class="dash-head">
+      <strong>اختر الفرع</strong>
+      <button id="btn-logout-select" class="link">تسجيل الخروج</button>
+    </div>
+    <div id="branch-options" class="branch-options"></div>
+  </main>
+
+  <main id="screen-dashboard" class="screen">
+    <div class="dash-head">
+      <strong id="dash-branch"></strong>
+      <div>
+        <button id="btn-change-branch" class="link hidden">تغيير الفرع</button>
+        <button id="btn-logout" class="link">تسجيل الخروج</button>
+      </div>
+    </div>
+    <div id="requests-list" class="requests-list"></div>
+    <div id="empty-state" class="empty hidden">
+      <div class="hero">☕</div>
+      <p>لا توجد طلبات معلقة حالياً</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/M-caffe-logo.svg" alt="M Caffe">
+  </footer>
+
+</div>
+
+<div id="success-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="hero">✅</div>
+    <h2 class="title">تم تسجيل الزيارة</h2>
+    <div id="modal-name" class="modal-name"></div>
+    <div class="modal-rows">
+      <div>الزيارات السابقة: <strong id="modal-prev"></strong></div>
+      <div>الزيارات الحالية: <strong id="modal-now"></strong></div>
+    </div>
+    <div id="modal-reward" class="modal-reward hidden">🎁 حصل العميل على كوب قهوة مجاني!</div>
+    <button id="modal-close" class="btn btn-primary">حسناً</button>
+  </div>
+</div>
+
+<div id="redeem-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="hero">🎁</div>
+    <h2 class="title">تسليم كوب مجاني</h2>
+    <p class="subtitle">هل تم تسليم كوب القهوة المجاني للعميل؟</p>
+    <div id="redeem-name" class="modal-name"></div>
+    <div class="actions">
+      <button id="btn-redeem-confirm" class="btn btn-primary">تأكيد التسليم</button>
+      <button id="btn-redeem-cancel" class="btn btn-outline">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="index-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="hero">📋</div>
+    <h2 class="title">يلزم إنشاء فهرس لقاعدة البيانات</h2>
+    <p class="subtitle">اضغط الزر لإنشاء الفهرس المطلوب، ثم انتظر حتى يصبح<br>حالته <strong>Enabled</strong> وأعد فتح الصفحة.</p>
+    <div class="actions">
+      <a id="index-link" class="btn btn-primary" href="#" target="_blank" rel="noopener">إنشاء الفهرس في Firebase</a>
+      <button id="index-close" class="btn btn-outline">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="staff.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

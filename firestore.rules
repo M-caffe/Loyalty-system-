@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /customers/{customerId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'visits', 'createdAt', 'updatedAt'])
+        && request.resource.data.visits == 0;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visits', 'updatedAt'])
+        && request.resource.data.visits == resource.data.visits + 1;
+      allow delete: if false;
+    }
+
+    match /requests/{requestId} {
+      allow read: if true;
+      allow create: if request.resource.data.status == 'pending';
+      allow update: if resource.data.status == 'pending'
+        && (
+          (
+            request.resource.data.status == 'completed'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'completedAt', 'previousVisits', 'newVisits'])
+            && request.resource.data.newVisits == request.resource.data.previousVisits + 1
+          )
+          ||
+          (
+            request.resource.data.status == 'cancelled'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledAt'])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /rewards/{rewardId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['customerId', 'status', 'createdAt', 'redeemedAt', 'branch', 'notificationShown'])
+        && request.resource.data.customerId == rewardId
+        && request.resource.data.status == 'available'
+        && request.resource.data.notificationShown == false;
+      allow update: if (
+        (
+          resource.data.status == 'available'
+          && request.resource.data.status == 'available'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notificationShown'])
+          && request.resource.data.notificationShown == true
+        )
+        ||
+        (
+          resource.data.status == 'available'
+          && request.resource.data.status == 'redeemed'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'redeemedAt'])
+          && request.resource.data.redeemedAt != null
+        )
+        ||
+        (
+          resource.data.status == 'redeemed'
+          && request.resource.data.status == 'available'
+          && request.resource.data.customerId == rewardId
+          && request.resource.data.notificationShown == false
+          && request.resource.data.redeemedAt == null
+        )
+      );
+      allow delete: if false;
+    }
+
+  }
+}
