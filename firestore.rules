@@ -38,25 +38,23 @@ service cloud.firestore {
         && request.resource.data.notificationShown == false;
       allow update: if (
         (
-          resource.data.status == 'available'
-          && request.resource.data.status == 'available'
+          request.resource.data.status == 'available'
+          && resource.data.status == 'available'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notificationShown'])
           && request.resource.data.notificationShown == true
         )
         ||
         (
-          resource.data.status == 'available'
-          && request.resource.data.status == 'redeemed'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'redeemedAt'])
-          && request.resource.data.redeemedAt != null
+          request.resource.data.status == 'available'
+          && resource.data.status != 'available'
+          && request.resource.data.customerId == rewardId
+          && request.resource.data.redeemedAt == null
         )
         ||
         (
-          resource.data.status == 'redeemed'
-          && request.resource.data.status == 'available'
-          && request.resource.data.customerId == rewardId
-          && request.resource.data.notificationShown == false
-          && request.resource.data.redeemedAt == null
+          request.resource.data.status == 'redeemed'
+          && resource.data.status == 'available'
+          && request.resource.data.redeemedAt != null
         )
       );
       allow delete: if false;
